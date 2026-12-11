@@ -7,8 +7,10 @@ import ContentPage from "./ContentPage";
 import { META, VIEWS } from "./contentSchemas";
 import GalleryTab from "./GalleryTab";
 import CodesTab from "./CodesTab";
-import CategoriesTab from "./CategoriesTab";
+import CatalogsTab from "./CatalogsTab";
 import OptionsTab from "./OptionsTab";
+import FabricShowcaseTab from "./FabricShowcaseTab";
+import PricingTab from "./PricingTab";
 import { KATALOG_URL } from "../config";
 
 const ICONS = {
@@ -53,8 +55,9 @@ const NAV = [
   { id: "desain", label: "Desain AR", icon: "design" },
   { id: "kode", label: "Kode game", icon: "key" },
   { id: "produk", label: "Produk", icon: "bag" },
-  { id: "kategori", label: "Kategori", icon: "tag" },
+  { id: "kategori", label: "Katalog", icon: "tag" },
   { id: "kain", label: "Jenis kain", icon: "shirt" },
+  { id: "harga", label: "Harga jersey", icon: "tag" },
   { id: "print", label: "Jenis print", icon: "printer" },
   { id: "galeri", label: "Galeri", icon: "image" },
   {
@@ -99,8 +102,9 @@ const SUBTITLE = {
   home: "Ringkasan desain AR dan produk brand kamu",
   desain: "Kelola gambar target dan video tiap desain",
   produk: "Kelola katalog produk dan link pembelian",
-  kategori: "Atur daftar kategori untuk produk",
-  kain: "Atur pilihan jenis kain untuk produk",
+  kategori: "Kelola katalog utama dan subkategori produk",
+  kain: "Atur pilihan kain untuk produk dan etalase bahan di beranda",
+  harga: "Kelola paket dan harga jersey yang tampil di beranda",
   print: "Atur pilihan jenis print untuk produk",
   galeri: "Kelola gambar yang tampil di halaman Galeri",
   kode: "Buat dan kelola kode game untuk kartu pembelian",
@@ -346,18 +350,22 @@ export default function Dashboard({ user }) {
               onError={setMsg}
             />
           )}
-          {tab === "kategori" && <CategoriesTab onError={setMsg} />}
+          {tab === "kategori" && <CatalogsTab onError={setMsg} />}
           {tab === "kain" && (
-            <OptionsTab
-              key="kain"
-              storeKey="kain"
-              column="fabric"
-              itemName="jenis kain"
-              placeholder="Contoh: Cotton Combed 30s"
-              subtitle="Jenis kain dipilih saat menambah atau mengubah produk."
-              onError={setMsg}
-            />
+            <>
+              <OptionsTab
+                key="kain"
+                storeKey="kain"
+                column="fabric"
+                itemName="jenis kain"
+                placeholder="Contoh: Cotton Combed 30s"
+                subtitle="Jenis kain dipilih saat menambah atau mengubah produk."
+                onError={setMsg}
+              />
+              <FabricShowcaseTab />
+            </>
           )}
+          {tab === "harga" && <PricingTab />}
           {tab === "print" && (
             <OptionsTab
               key="print"

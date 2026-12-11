@@ -24,7 +24,7 @@ export const META = {
   home: { label: "Beranda", subtitle: "Teks, keunggulan, dan langkah di halaman Beranda" },
   tentang: { label: "Tentang", subtitle: "Cerita brand dan nilai-nilai Zayfen" },
   dokumentasi: { label: "Dokumentasi", subtitle: "Langkah memakai Scan AR dan pertanyaan umum" },
-  kontak: { label: "Kontak", subtitle: "Nomor WhatsApp, media sosial, email, dan alamat" },
+  kontak: { label: "Kontak", subtitle: "Tautan toko online, media sosial, email, dan alamat" },
   pengaturan: { label: "Pengaturan", subtitle: "Nama brand, menu navigasi, footer, dan hadiah koleksi" },
   galeri: { label: "Galeri", subtitle: "Kelola teks halaman dan gambar di Galeri" },
 };
@@ -49,6 +49,16 @@ export const VIEWS = {
       kind: "form",
       note: "Daftar produknya dikelola di menu Produk.",
       fields: [t("featuredTitle", "Judul bagian"), t("featuredNote", "Keterangan singkat")],
+    },
+    {
+      id: "jersey",
+      label: "Koleksi jersey",
+      kind: "form",
+      fields: [
+        t("jerseyTag", "Label bagian"),
+        t("jerseyTitle", "Judul bagian"),
+        a("jerseyNote", "Keterangan", { rows: 2 }),
+      ],
     },
     {
       id: "fitur",
@@ -148,7 +158,10 @@ export const VIEWS = {
       fields: [
         t("wa", "Nomor WhatsApp", { check: "digits", inputMode: "numeric", placeholder: "6281234567890", hint: "Awali dengan 62, tanpa + atau spasi." }),
         t("instagram", "Link Instagram", { check: "url", placeholder: "https://instagram.com/akunmu" }),
+        t("tiktok", "Link TikTok", { check: "url", placeholder: "https://tiktok.com/@akunmu" }),
+        t("threads", "Link Threads", { check: "url", placeholder: "https://threads.net/@akunmu" }),
         t("shopee", "Link toko Shopee", { check: "url", placeholder: "https://shopee.co.id/tokomu" }),
+        t("tiktokShop", "Link toko TikTok Shop", { check: "url", placeholder: "https://shop.tiktok.com/..." }),
         t("email", "Email", { check: "email", inputMode: "email" }),
         a("address", "Alamat", { rows: 3 }),
       ],

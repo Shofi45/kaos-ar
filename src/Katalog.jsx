@@ -4,6 +4,7 @@ import Footer from "./site/Footer";
 import ProductCard from "./site/ProductCard";
 import { rupiah, useProducts } from "./api";
 import { WA_NUMBER } from "./config";
+import { DEFAULTS, fetchContent } from "./content";
 
 const PER_PAGE = 12;
 
@@ -16,8 +17,34 @@ const SORTS = [
 
 const initial = new URLSearchParams(window.location.search);
 
-export default function Katalog() {
+export default function Katalog({ catalogSlug }) {
   const { items, loading, error } = useProducts();
+  const [content, setContent] = useState(DEFAULTS.catalogs);
+  const [catalogsLoading, setCatalogsLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState("");
+  useEffect(() => {
+    let active = true;
+    fetchContent("catalogs")
+      .then((data) => {
+        if (active) setContent(data);
+      })
+      .catch((fetchError) => {
+        if (active) {
+          setCatalogError(fetchError.message || "Gagal memuat katalog.");
+        }
+      })
+      .finally(() => {
+        if (active) setCatalogsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const catalog = (content.list || []).find((item) => item.slug === catalogSlug);
+  const catalogItems = useMemo(
+    () => items.filter((product) => product.catalog_slug === catalogSlug),
+    [items, catalogSlug],
+  );
   const [q, setQ] = useState(initial.get("q") || "");
   const [cats, setCats] = useState(
     initial.get("cat") ? [initial.get("cat")] : [],
@@ -30,20 +57,25 @@ export default function Katalog() {
   const [showFilter, setShowFilter] = useState(false);
 
   const allCats = useMemo(
-    () => [...new Set(items.map((p) => p.category).filter(Boolean))],
-    [items],
+    () => [
+      ...new Set([
+        ...(catalog?.categories || []),
+        ...catalogItems.map((product) => product.category).filter(Boolean),
+      ]),
+    ],
+    [catalog?.categories, catalogItems],
   );
 
   const top = useMemo(() => {
-    const m = Math.max(0, ...items.map((p) => p.price));
+    const m = Math.max(0, ...catalogItems.map((p) => p.price));
     return Math.max(1000, Math.ceil(m / 1000) * 1000);
-  }, [items]);
+  }, [catalogItems]);
 
   const limit = maxP === null ? top : Math.min(maxP, top);
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
-    const list = items.filter((p) => {
+    const list = catalogItems.filter((p) => {
       if (term && !`${p.name} ${p.category}`.toLowerCase().includes(term))
         return false;
       if (cats.length && !cats.includes(p.category)) return false;
@@ -59,11 +91,11 @@ export default function Katalog() {
       nama: (a, b) => a.name.localeCompare(b.name),
     }[sort];
     return [...list].sort(by);
-  }, [items, q, cats, limit, onlyAr, onlySale, sort]);
+  }, [catalogItems, q, cats, limit, onlyAr, onlySale, sort]);
 
   useEffect(() => {
     setPage(1);
-  }, [q, cats, maxP, onlyAr, onlySale, sort]);
+  }, [catalogSlug, q, cats, maxP, onlyAr, onlySale, sort]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const current = Math.min(page, pages);
@@ -98,17 +130,56 @@ export default function Katalog() {
     setOnlySale(false);
   };
 
+  if (!catalog && catalogsLoading) {
+    return (
+      <div style={{ height: "100%", overflowY: "auto" }}>
+        <Navbar />
+        <main className="kt">
+          <p className="pg-note">Memuat katalog...</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (!catalog) {
+    return (
+      <div style={{ height: "100%", overflowY: "auto" }}>
+        <Navbar />
+        <main className="kt">
+          <header className="kt-head">
+            <h1>Katalog tidak ditemukan</h1>
+            <p>
+              <a href="/">Home</a> / <a href="/katalog">Katalog</a>
+            </p>
+          </header>
+          {catalogError && <p className="ar-error">{catalogError}</p>}
+          <a className="pbtn" href="/katalog">
+            Lihat semua katalog
+          </a>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div style={{ height: "100%", overflowY: "auto" }}>
       <Navbar />
       <main className="kt">
         <header className="kt-head">
-          <h1>Katalog</h1>
+          <h1>{catalog.name}</h1>
           <p>
-            <a href="/">Home</a> / Katalog
+            <a href="/">Home</a> / <a href="/katalog">Katalog</a> /{" "}
+            {catalog.name}
           </p>
+          {catalog.description && <p>{catalog.description}</p>}
+          <a className="kt-back" href="/katalog">
+            ← Semua katalog
+          </a>
         </header>
 
+        {catalogError && <p className="ar-error">{catalogError}</p>}
         <button className="kt-toggle" onClick={() => setShowFilter((s) => !s)}>
           {showFilter ? "Tutup filter" : "Tampilkan filter"}
         </button>
@@ -128,7 +199,7 @@ export default function Katalog() {
 
             {allCats.length > 0 && (
               <div className="kt-group">
-                <h4>Kategori</h4>
+                <h4>Subkategori</h4>
                 {allCats.map((k) => (
                   <label key={k}>
                     <input

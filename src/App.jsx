@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import ARShirt from "./ARShirt";
 import CameraTest from "./CameraTest";
 import Admin from "./Admin";
+import CatalogHome from "./CatalogHome";
 import Katalog from "./Katalog";
 import Home from "./pages/Home";
 import Tentang from "./pages/Tentang";
 import Dokumentasi from "./pages/Dokumentasi";
 import Kontak from "./pages/Kontak";
 import Galeri from "./pages/Galeri";
+import FabricCatalog from "./pages/FabricCatalog";
 import VideoPage from "./pages/VideoPage";
 import ProdukDetail from "./pages/ProdukDetail";
 import GaleriDetail from "./pages/GaleriDetail";
@@ -19,8 +21,8 @@ const DEBUG = params.has("debug");
 const ADMIN = params.has("admin");
 const SHOP = params.has("produk");
 const SLUG = params.get("d");
-const KATALOG = window.location.pathname.replace(/\/$/, "") === "/katalog";
 const PATH = window.location.pathname.replace(/\/+$/, "") || "/";
+const KATALOG_MATCH = PATH.match(/^\/katalog(?:\/([^/]+))?$/);
 const AR_HOST =
   window.location.hostname.startsWith("ar.") ||
   params.has("ar") ||
@@ -32,6 +34,7 @@ const PAGES = {
   "/dokumentasi": Dokumentasi,
   "/galeri": Galeri,
   "/kontak": Kontak,
+  "/jenis-kain-jersey": FabricCatalog,
 };
 
 async function loadDesign(slug) {
@@ -106,8 +109,8 @@ function Viewer() {
 
   return (
     <div className="ar-overlay">
-      <h1>AR Kaos</h1>
-      <p>Arahkan kamera ke desain di kaos.</p>
+      <h1>AR Kaos &amp; Jersey</h1>
+      <p>Arahkan kamera ke desain di kaos atau jersey.</p>
       {error && <p className="ar-error">{error}</p>}
       <button disabled={!design} onClick={() => setMode("ar")}>
         {design || error ? "Mulai AR" : "Memuat..."}
@@ -133,7 +136,13 @@ function Redirect({ to }) {
 
 export default function App() {
   if (ADMIN) return <Admin />;
-  if (KATALOG) return <Katalog />;
+  if (KATALOG_MATCH) {
+    return KATALOG_MATCH[1] ? (
+      <Katalog catalogSlug={decodeURIComponent(KATALOG_MATCH[1])} />
+    ) : (
+      <CatalogHome />
+    );
+  }
   if (SHOP) return <Redirect to={KATALOG_URL} />;
   const produk = PATH.match(/^\/produk\/([^/]+)$/);
   if (produk) return <ProdukDetail id={decodeURIComponent(produk[1])} />;

@@ -1,6 +1,7 @@
 import { supabase } from "../supabase";
 import { compileMind } from "./compileMind";
 import { AR_URL } from "../config";
+import { compressImage } from "./image";
 
 const BUCKET = "designs";
 const COMBINED = "all/targets.mind";
@@ -210,6 +211,7 @@ export const saveProduct = async (p) => {
     price: p.price,
     description: p.description,
     old_price: p.old_price,
+    catalog_slug: p.catalog_slug,
     category: p.category,
     images,
     fabric: p.fabric || "",
@@ -262,4 +264,25 @@ export const toggleGallery = (g) =>
 export const removeGallery = async (g) => {
   await supabase.storage.from(BUCKET).remove([`gallery/${g.id}/image`]);
   return supabase.from("gallery").delete().eq("id", g.id);
+};
+
+export const uploadFabricImage = async (file, id) => {
+  const compressed = await compressImage(file);
+  const path = `fabrics/${id}/${crypto.randomUUID()}`;
+  const { error } = await supabase.storage.from(BUCKET).upload(path, compressed, {
+    upsert: false,
+    contentType: compressed.type,
+    cacheControl: "3600",
+  });
+  if (error) throw error;
+  const image_url = withV(
+    supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl,
+  );
+  return { image_url, image_path: path };
+};
+
+export const removeFabricImage = async (path) => {
+  if (!path) return;
+  const { error } = await supabase.storage.from(BUCKET).remove([path]);
+  if (error) throw error;
 };

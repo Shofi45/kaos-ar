@@ -11,6 +11,7 @@ export default function ProdukDetail({ id }) {
   const { items, loading, error } = useProducts();
   const k = useContent("kontak");
   const s = useContent("pengaturan");
+  const catalogs = useContent("catalogs");
   const [zoom, setZoom] = useState(false);
   const [idx, setIdx] = useState(0);
   const sliderRef = useRef(null);
@@ -30,19 +31,26 @@ export default function ProdukDetail({ id }) {
   const [copied, setCopied] = useState(false);
 
   const p = items.find((x) => x.id === id);
+  const catalog = (catalogs.list || []).find(
+    (item) => item.slug === p?.catalog_slug,
+  );
   const gallery = p?.images?.length
     ? p.images
     : p?.image_url
       ? [p.image_url]
       : [];
   const others = items.filter((x) => x.id !== id);
-  const same = p?.category
-    ? others.filter((x) => x.category === p.category)
+  const sameCatalog = p?.catalog_slug
+    ? others.filter((x) => x.catalog_slug === p.catalog_slug)
     : [];
-  const related = [...same, ...others.filter((x) => !same.includes(x))].slice(
-    0,
-    4,
-  );
+  const sameCategory = p?.category
+    ? sameCatalog.filter((x) => x.category === p.category)
+    : [];
+  const related = [
+    ...sameCategory,
+    ...sameCatalog.filter((x) => !sameCategory.includes(x)),
+    ...others.filter((x) => !sameCatalog.includes(x)),
+  ].slice(0, 5);
 
   const off =
     p?.old_price && p.old_price > p.price
@@ -77,6 +85,7 @@ export default function ProdukDetail({ id }) {
 
   const specs = p
     ? [
+        ["Katalog", catalog?.name],
         ["Kategori", p.category],
         ["Jenis print", p.print_type],
         ["Jenis kain", p.fabric],
@@ -96,6 +105,15 @@ export default function ProdukDetail({ id }) {
       <main className="pd">
         <p className="pd-crumb">
           <a href="/">Home</a> / <a href="/katalog">Katalog</a>
+          {p?.catalog_slug && (
+            <>
+              {" "}
+              /{" "}
+              <a href={`/katalog/${p.catalog_slug}`}>
+                {catalog?.name || "Produk"}
+              </a>
+            </>
+          )}
           {p && <> / {p.name}</>}
         </p>
 

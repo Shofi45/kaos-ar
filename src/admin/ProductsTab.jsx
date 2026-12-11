@@ -54,21 +54,29 @@ function ProductForm({ designs, editing, onSaved, onCancel }) {
   const [newFiles, setNewFiles] = useState([]);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
-  const [kategori, setKategori] = useState([]);
+  const [catalogs, setCatalogs] = useState([]);
+  const [catalogSlug, setCatalogSlug] = useState(
+    editing?.catalog_slug || "",
+  );
   const [fabric, setFabric] = useState(editing?.fabric || "");
   const [printType, setPrintType] = useState(editing?.print_type || "");
   const [kainList, setKainList] = useState([]);
   const [printList, setPrintList] = useState([]);
 
   useEffect(() => {
-    fetchContent("kategori", true).then((c) => setKategori(c.list || []));
+    fetchContent("catalogs", true).then((c) => setCatalogs(c.list || []));
     fetchContent("kain", true).then((c) => setKainList(c.list || []));
     fetchContent("print", true).then((c) => setPrintList(c.list || []));
   }, []);
 
+  const selectedCatalog = catalogs.find((catalog) => catalog.slug === catalogSlug);
+  const subcategories = selectedCatalog?.categories || [];
+
   const submit = async () => {
     setMsg("");
     if (!name.trim()) return setMsg("Nama produk wajib diisi.");
+    if (!catalogSlug) return setMsg("Pilih katalog produk.");
+    if (!category.trim()) return setMsg("Pilih subkategori produk.");
     if (!/^\d+$/.test(price.trim()))
       return setMsg("Harga harus angka saja. Contoh: 85000");
     if (
@@ -97,6 +105,7 @@ function ProductForm({ designs, editing, onSaved, onCancel }) {
         name: name.trim(),
         price: Number(price.trim()),
         old_price: oldPrice.trim() ? Number(oldPrice.trim()) : null,
+        catalog_slug: catalogSlug,
         category: category.trim(),
         fabric,
         print_type: printType,
@@ -135,21 +144,53 @@ function ProductForm({ designs, editing, onSaved, onCancel }) {
         onChange={(e) => setOldPrice(e.target.value)}
       />
       <label>
-        Kategori
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
-          <option value="">Tanpa kategori</option>
-          {kategori.map((k) => (
+        Katalog
+        <select
+          value={catalogSlug}
+          onChange={(e) => {
+            setCatalogSlug(e.target.value);
+            setCategory("");
+          }}
+        >
+          <option value="">Pilih katalog</option>
+          {catalogs.map((catalog) => (
+            <option key={catalog.slug} value={catalog.slug}>
+              {catalog.name}
+            </option>
+          ))}
+          {catalogSlug &&
+            !catalogs.some((catalog) => catalog.slug === catalogSlug) && (
+              <option value={catalogSlug}>
+                {catalogSlug} (belum terdaftar)
+              </option>
+            )}
+        </select>
+        {!catalogs.length && (
+          <small className="hint">
+            Belum ada katalog. Tambahkan di menu Katalog.
+          </small>
+        )}
+      </label>
+      <label>
+        Subkategori
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          disabled={!catalogSlug}
+        >
+          <option value="">Pilih subkategori</option>
+          {subcategories.map((k) => (
             <option key={k} value={k}>
               {k}
             </option>
           ))}
-          {category && !kategori.includes(category) && (
+          {category && !subcategories.includes(category) && (
             <option value={category}>{category} (belum terdaftar)</option>
           )}
         </select>
-        {!kategori.length && (
+        {catalogSlug && !subcategories.length && (
           <small className="hint">
-            Belum ada kategori. Tambahkan di menu Kategori.
+            Belum ada subkategori untuk katalog ini. Tambahkan di menu Katalog.
           </small>
         )}
       </label>
@@ -268,6 +309,7 @@ function ProductItem({ product, onEdit, onToggle, onRemove }) {
             <strong>{product.name}</strong>
             <div className="hint">
               {rupiah(product.price)}
+              {product.catalog_slug ? ` • ${product.catalog_slug}` : ""}
               {product.category ? ` • ${product.category}` : ""}
               {product.print_type ? ` • ${product.print_type}` : ""}
               {product.fabric ? ` • ${product.fabric}` : ""}
@@ -308,7 +350,7 @@ export default function ProductsTab({
     products,
     q,
     filter,
-    (p) => `${p.name} ${p.category || ""}`,
+    (p) => `${p.name} ${p.catalog_slug || ""} ${p.category || ""}`,
   );
 
   const done = () => {

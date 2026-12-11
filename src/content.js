@@ -19,10 +19,10 @@ export const PAGE_OPTIONS = MENU.map((m) => ({
 
 export const DEFAULTS = {
   home: {
-    tag: "KAOS DENGAN EFEK AR",
-    title: "Kaos yang bisa hidup.",
-    lead: "Zayfen membuat kaos dan merchandise dengan efek AR. Arahkan kamera HP ke desainnya, lalu lihat animasinya muncul.",
-    searchPlaceholder: "Cari kaos atau merchandise...",
+    tag: "KAOS & JERSEY DENGAN EFEK AR",
+    title: "Kaos dan jersey yang bisa hidup.",
+    lead: "Zayfen membuat kaos, jersey olahraga, dan merchandise dengan efek AR. Arahkan kamera HP ke desainnya, lalu lihat animasinya muncul.",
+    searchPlaceholder: "Cari kaos, jersey, atau merchandise...",
     floatText: "Scan, lalu lihat hidup",
     featuredTitle: "Produk pilihan",
     featuredNote: "Pilihan terbaru dari Zayfen.",
@@ -30,7 +30,7 @@ export const DEFAULTS = {
     features: [
       {
         title: "Efek AR",
-        text: "Desain di kaos bergerak lewat kamera HP.",
+        text: "Desain di kaos dan jersey bergerak lewat kamera HP.",
         icon: "ar",
       },
       {
@@ -52,12 +52,12 @@ export const DEFAULTS = {
     stepsTitle: "Cara kerja",
     steps: [
       {
-        title: "Pilih kaos",
-        text: "Pilih desain kaos atau merchandise Zayfen yang kamu suka.",
+        title: "Pilih kaos atau jersey",
+        text: "Pilih kaos, jersey, atau merchandise Zayfen yang kamu suka.",
       },
       {
         title: "Scan desainnya",
-        text: "Buka kamera lewat tombol Scan AR, lalu arahkan ke gambar di kaos.",
+        text: "Buka kamera lewat tombol Scan AR, lalu arahkan ke gambar di kaos atau jersey.",
       },
       {
         title: "Lihat jadi hidup",
@@ -66,17 +66,21 @@ export const DEFAULTS = {
     ],
     phoneTitle: "Langsung dari kamera HP",
     phoneText:
-      "Scan QR atau buka link Scan AR, izinkan kamera, lalu arahkan ke desain di kaos. Animasinya muncul tanpa unduh aplikasi.",
+      "Scan QR atau buka link Scan AR, izinkan kamera, lalu arahkan ke desain di kaos atau jersey. Animasinya muncul tanpa unduh aplikasi.",
+    jerseyTag: "KOLEKSI JERSEY",
+    jerseyTitle: "Jersey untuk tim dan komunitas",
+    jerseyNote:
+      "Temukan jersey olahraga untuk tim, komunitas, sekolah, dan kegiatanmu.",
     promoTag: "KOLEKSI DESAIN",
-    ctaTitle: "Sudah punya kaos Zayfen?",
+    ctaTitle: "Sudah punya kaos atau jersey Zayfen?",
     ctaText: "Scan desainnya sekarang, tanpa perlu unduh aplikasi.",
   },
   tentang: {
     title: "Tentang Zayfen",
-    lead: "Brand kaos dan merchandise yang memadukan desain dengan teknologi AR.",
+    lead: "Brand kaos, jersey, dan merchandise yang memadukan desain dengan teknologi AR.",
     paragraphs: [
       {
-        text: "Zayfen berawal dari ide sederhana: kaos tidak harus diam. Dengan teknologi augmented reality, gambar di kaos bisa bergerak dan bercerita lewat kamera HP.",
+        text: "Zayfen berawal dari ide sederhana: kaos dan jersey tidak harus diam. Dengan teknologi augmented reality, desainnya bisa bergerak dan bercerita lewat kamera HP.",
       },
       {
         text: "Setiap produk kami punya desain yang bisa discan. Kamu bisa mengoleksi semua desain dan mendapat hadiah khusus.",
@@ -141,7 +145,10 @@ export const DEFAULTS = {
     lead: "Ada pertanyaan soal produk atau pesanan? Hubungi kami.",
     wa: WA_NUMBER,
     instagram: INSTAGRAM_URL,
+    tiktok: "",
+    threads: "",
     shopee: SHOPEE_URL,
+    tiktokShop: "",
     email: EMAIL,
     address: ADDRESS,
   },
@@ -153,6 +160,39 @@ export const DEFAULTS = {
   kategori: {
     list: [],
   },
+  catalogs: {
+    list: [
+      {
+        slug: "jersey",
+        name: "Jersey",
+        description: "Jersey olahraga, game, dan komunitas.",
+        categories: [
+          "Mancing",
+          "TNI / Militer",
+          "Racing",
+          "Kicau Mania",
+          "Lebaran / Seragam",
+          "Futsal / Sepak Bola",
+          "Basket",
+          "Esport / Gaming",
+          "Taekwondo / Silat",
+          "Akuatik",
+          "MTB",
+          "Senam",
+          "Badminton",
+          "Voli",
+          "Komunitas",
+          "Lainnya",
+        ],
+      },
+      {
+        slug: "kaos-sablon",
+        name: "Kaos Sablon",
+        description: "Kaos sablon untuk kebutuhan harian dan komunitas.",
+        categories: ["Lainnya"],
+      },
+    ],
+  },
   kain: {
     list: [
       "Cotton Combed 30s",
@@ -163,13 +203,111 @@ export const DEFAULTS = {
       "Cotton Bamboo",
     ],
   },
+  kain_showcase: {
+    title: "Jenis-jenis Kain Jersey",
+    list: [
+      {
+        id: "milano",
+        name: "Milano 160 GSM",
+        description:
+          "Kain Milano dengan berat 160 GSM. Karakter bahan dapat berbeda sesuai spesifikasi produksi.",
+        extra_cost: 0,
+        image_url: "",
+        image_path: "",
+      },
+      {
+        id: "milano-190gsm",
+        name: "Milano 190 GSM",
+        description:
+          "Varian kain Milano dengan berat 190 GSM. Karakter bahan dapat berbeda sesuai spesifikasi produksi.",
+        extra_cost: 0,
+        image_url: "",
+        image_path: "",
+      },
+      {
+        id: "waffle",
+        name: "Waffle",
+        description:
+          "Kain dengan tekstur permukaan menyerupai pola waffle. Karakter bahan dapat berbeda sesuai spesifikasi produksi.",
+        extra_cost: 0,
+        image_url: "",
+        image_path: "",
+      },
+      {
+        id: "embos-topo",
+        name: "Embos Topo",
+        description:
+          "Kain dengan motif timbul menyerupai garis kontur, memberi detail tekstur pada permukaannya.",
+        extra_cost: 0,
+        image_url: "",
+        image_path: "",
+      },
+      {
+        id: "bintik",
+        name: "Bintik",
+        description:
+          "Kain dengan tekstur atau motif titik-titik kecil yang tampak pada permukaan bahan.",
+        extra_cost: 0,
+        image_url: "",
+        image_path: "",
+      },
+      {
+        id: "air-walk",
+        name: "Air Walk",
+        description:
+          "Kain bertekstur ringan dengan tampilan sporty. Komposisi dan ketebalan mengikuti bahan yang digunakan.",
+        extra_cost: 0,
+        image_url: "",
+        image_path: "",
+      },
+    ],
+  },
+  pricing: {
+    title: "Harga Jersey Zayfen",
+    subtitle:
+      "Harga eceran dan harga khusus untuk pemesanan 6 pcs atau lebih.",
+    list: [
+      {
+        id: "jersey-atasan",
+        name: "Jersey Atasan Saja",
+        description: "Harga untuk jersey atasan tanpa celana.",
+        unit: "pcs",
+        retail_price: 75000,
+        bulk_price: 65000,
+        bulk_min_qty: 6,
+        features: [
+          "Jersey atasan full printing",
+          "Full custom desain bebas",
+          "Nama & nomor punggung",
+          "Bisa order satuan",
+          "Proses cepat & tepat waktu",
+        ],
+      },
+      {
+        id: "jersey-setelan",
+        name: "Jersey Setelan",
+        description: "Termasuk atasan dan celana.",
+        unit: "stel",
+        retail_price: 110000,
+        bulk_price: 100000,
+        bulk_min_qty: 6,
+        features: [
+          "Jersey atasan + celana",
+          "Full custom desain bebas",
+          "Nama, nomor & logo klub",
+          "Bisa order satuan",
+          "Proses cepat & tepat waktu",
+        ],
+      },
+    ],
+  },
   print: {
     list: ["DTF", "DTG", "Full Print (Sublimasi)", "Sablon Manual", "Bordir"],
   },
   pengaturan: {
     brand: "Zayfen",
     footerText:
-      "Kaos dan merchandise dengan efek AR. Arahkan kamera, lihat desainnya hidup.",
+      "Kaos, jersey, dan merchandise dengan efek AR. Arahkan kamera, lihat desainnya hidup.",
     copyright: "Zayfen. Semua hak dilindungi.",
     navButton: "Scan AR",
     menu: MENU.map((m) => ({ label: m.label, path: m.path })),

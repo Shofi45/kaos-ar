@@ -5,29 +5,47 @@ import {
   saveGalleryItem,
   toggleGallery,
 } from "./api";
+import { compressImage } from "./image";
 
 function GalleryForm({ editing, onSaved, onCancel }) {
   const [title, setTitle] = useState(editing?.title || "");
   const [file, setFile] = useState(null);
+  const [files, setFiles] = useState([]);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
 
   const submit = async () => {
     setMsg("");
-    if (!editing && !file) return setMsg("Gambar baru butuh file foto.");
-    if (file && !/\.(png|jpe?g|webp)$/i.test(file.name)) {
-      return setMsg("Gambar harus PNG, JPG, atau WEBP.");
+    const selected = editing ? (file ? [file] : []) : files;
+    if (!editing && !selected.length)
+      return setMsg("Pilih minimal 1 gambar.");
+    if (editing && !file) {
+      setBusy(true);
+      try {
+        await saveGalleryItem({ old: editing, title: title.trim(), imageFile: null });
+        onSaved();
+      } catch (e) {
+        setMsg(e.message || String(e));
+      } finally {
+        setBusy(false);
+      }
+      return;
     }
-    if (file && file.size > 3 * 1024 * 1024) {
-      if (!window.confirm("Gambar lebih dari 3 MB. Lanjut?")) return;
+    if (selected.some((f) => !/\.(png|jpe?g|webp)$/i.test(f.name))) {
+      return setMsg("Gambar harus PNG, JPG, atau WEBP.");
     }
     setBusy(true);
     try {
-      await saveGalleryItem({
-        old: editing,
-        title: title.trim(),
-        imageFile: file,
-      });
+      for (const [i, selectedFile] of selected.entries()) {
+        const compressed = await compressImage(selectedFile);
+        await saveGalleryItem({
+          old: editing,
+          title: title.trim(),
+          imageFile: compressed,
+          batchIndex: i,
+        });
+        setMsg(`Memproses gambar ${i + 1} dari ${selected.length}...`);
+      }
       onSaved();
     } catch (e) {
       setMsg(e.message || String(e));
@@ -48,10 +66,23 @@ function GalleryForm({ editing, onSaved, onCancel }) {
         Gambar {editing && "(kosongkan jika tidak diganti)"}
         <input
           type="file"
+          multiple={!editing}
+          disabled={busy}
           accept="image/png,image/jpeg,image/webp"
-          onChange={(e) => setFile(e.target.files[0] || null)}
+          onChange={(e) => {
+            if (editing) {
+              setFile(e.target.files[0] || null);
+            } else {
+              setFiles(Array.from(e.target.files).slice(0, 4));
+              setFile(null);
+            }
+            e.target.value = "";
+          }}
         />
       </label>
+      {!editing && files.length > 0 && (
+        <p className="hint">{files.length}/4 gambar dipilih</p>
+      )}
       <button disabled={busy} onClick={submit}>
         {busy ? "Menyimpan..." : "Simpan gambar"}
       </button>

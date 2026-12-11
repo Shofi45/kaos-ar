@@ -310,7 +310,7 @@ export default function ARShirt({ design, onBack }) {
       )}
       {!error && !found && !pinned && !yt && (
         <div className="ar-hint">
-          Arahkan ke gambar di kaos
+          Arahkan ke gambar di kaos atau jersey
           {DEBUG && <div className="ar-debug">{debug}</div>}
         </div>
       )}

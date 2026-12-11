@@ -92,6 +92,20 @@ async function main() {
   const C = Object.fromEntries(contentRows.map((r) => [r.key, r.data || {}]));
   const brand = C.pengaturan?.brand || "Zayfen";
   const home = C.home || {};
+  const catalogs = C.catalogs?.list?.length
+    ? C.catalogs.list
+    : [
+        {
+          slug: "jersey",
+          name: "Jersey",
+          description: "Jersey olahraga, game, dan komunitas.",
+        },
+        {
+          slug: "kaos-sablon",
+          name: "Kaos Sablon",
+          description: "Kaos sablon untuk kebutuhan harian dan komunitas.",
+        },
+      ];
   const org = ld({
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -104,10 +118,10 @@ async function main() {
   const pages = [
     {
       path: "/",
-      title: `${brand} | Kaos dan Merchandise dengan Efek AR`,
+      title: `${brand} | Kaos, Jersey, dan Merchandise dengan Efek AR`,
       desc:
         home.lead ||
-        "Kaos dan merchandise dengan efek AR. Arahkan kamera HP, lihat desainnya hidup.",
+        "Kaos, jersey, dan merchandise dengan efek AR. Arahkan kamera HP, lihat desainnya hidup.",
       extra: org,
       body: `<main><h1>${esc(home.title || brand)}</h1><p>${esc(home.lead || "")}</p>${list(
         products
@@ -117,14 +131,11 @@ async function main() {
     },
     {
       path: "/katalog",
-      title: `Katalog Kaos AR | ${brand}`,
-      desc: "Daftar kaos dan merchandise Zayfen dengan efek AR. Pilih desain, scan, lihat animasinya.",
-      body: `<main><h1>Katalog</h1>${list(
-        products.map((p) =>
-          link(
-            `/produk/${encodeURIComponent(p.id)}`,
-            `${p.name} - ${rupiah(p.price)}`,
-          ),
+      title: `Katalog Produk | ${brand}`,
+      desc: "Pilih katalog jersey, kaos sablon, dan koleksi Zayfen lainnya.",
+      body: `<main><h1>Pilih Katalog</h1>${list(
+        catalogs.map((catalog) =>
+          link(`/katalog/${encodeURIComponent(catalog.slug)}`, catalog.name),
         ),
       )}</main>`,
     },
@@ -133,7 +144,7 @@ async function main() {
       title: `${C.tentang?.title || "Tentang Zayfen"} | ${brand}`,
       desc:
         C.tentang?.lead ||
-        "Brand kaos dan merchandise yang memadukan desain dengan teknologi AR.",
+        "Brand kaos, jersey, dan merchandise yang memadukan desain dengan teknologi AR.",
       body: `<main><h1>${esc(C.tentang?.title || "Tentang Zayfen")}</h1><p>${esc(C.tentang?.lead || "")}</p>${(
         C.tentang?.paragraphs || []
       )
@@ -163,6 +174,17 @@ async function main() {
       )}</main>`,
     },
     {
+      path: "/jenis-kain-jersey",
+      title: `${C.kain_showcase?.title || "Jenis-jenis Kain Jersey"} | ${brand}`,
+      desc: "Lihat pilihan kain jersey Zayfen beserta detail setiap bahan.",
+      body: `<main><h1>${esc(C.kain_showcase?.title || "Jenis-jenis Kain Jersey")}</h1>${list(
+        (C.kain_showcase?.list || []).map(
+          (fabric) =>
+            `<h2>${esc(fabric.name)}</h2><p>${esc(fabric.description || "")}</p>`,
+        ),
+      )}</main>`,
+    },
+    {
       path: "/kontak",
       title: `${C.kontak?.title || "Kontak"} | ${brand}`,
       desc:
@@ -175,6 +197,30 @@ async function main() {
     render(p);
     urls.push(p.path);
   });
+
+  for (const catalog of catalogs) {
+    const path = `/katalog/${encodeURIComponent(catalog.slug)}`;
+    const catalogProducts = products.filter(
+      (p) => p.catalog_slug === catalog.slug,
+    );
+    render({
+      path,
+      title: `${catalog.name} | Katalog ${brand}`,
+      desc: cut(
+        catalog.description ||
+          `Lihat koleksi ${catalog.name} dari ${brand}.`,
+      ),
+      body: `<main><h1>${esc(catalog.name)}</h1><p>${esc(catalog.description || "")}</p>${list(
+        catalogProducts.map((p) =>
+          link(
+            `/produk/${encodeURIComponent(p.id)}`,
+            `${p.category ? `${p.category} - ` : ""}${p.name} - ${rupiah(p.price)}`,
+          ),
+        ),
+      )}</main>`,
+    });
+    urls.push(path);
+  }
 
   for (const p of products) {
     const path = `/produk/${encodeURIComponent(p.id)}`;

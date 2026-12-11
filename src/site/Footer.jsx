@@ -4,6 +4,7 @@ import { useContent } from "../content";
 export default function Footer() {
   const k = useContent("kontak");
   const s = useContent("pengaturan");
+
   return (
     <footer className="foot">
       <div className="foot-in">
@@ -26,21 +27,6 @@ export default function Footer() {
 
         <div>
           <h4>Kontak</h4>
-          {k.wa && (
-            <a href={`https://wa.me/${k.wa}`} target="_blank" rel="noreferrer">
-              WhatsApp
-            </a>
-          )}
-          {k.instagram && (
-            <a href={k.instagram} target="_blank" rel="noreferrer">
-              Instagram
-            </a>
-          )}
-          {k.shopee && (
-            <a href={k.shopee} target="_blank" rel="noreferrer">
-              Shopee
-            </a>
-          )}
           {k.email && <a href={`mailto:${k.email}`}>{k.email}</a>}
           {k.address && <span>{k.address}</span>}
         </div>

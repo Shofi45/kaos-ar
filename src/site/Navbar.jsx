@@ -19,7 +19,12 @@ export default function Navbar() {
             <a
               key={m.path}
               href={m.path}
-              className={here === m.path ? "act" : ""}
+              className={
+                here === m.path ||
+                (m.path === "/katalog" && here.startsWith("/katalog/"))
+                  ? "act"
+                  : ""
+              }
             >
               {m.label}
             </a>

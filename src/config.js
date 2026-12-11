@@ -1,4 +1,4 @@
-export const WA_NUMBER = "628123456789";
+export const WA_NUMBER = "6289530082894";
 export const SITE_URL = "https://zayfen.id";
 export const AR_URL = "https://ar.zayfen.id";
 export const KATALOG_URL = SITE_URL + "/katalog";
