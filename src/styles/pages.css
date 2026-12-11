@@ -288,6 +288,7 @@
   text-decoration: none;
 }
 .contact-order {
+  scroll-margin-top: 100px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 22px;
@@ -2103,11 +2104,28 @@
 
 @media (max-width: 600px) {
   .dec-categories {
-    padding: 16px 0;
+    margin-top: 12px;
+    padding: 10px 0;
+  }
+  .dec-categories-group {
+    gap: 7px;
+    padding: 6px 8px;
+  }
+  .dec-categories-label {
+    gap: 5px;
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+  .dec-categories-label > span {
+    font-size: 13px;
   }
   .dec-category-chip {
-    padding: 9px 12px;
-    font-size: 12px;
+    gap: 6px;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+  .dec-category-chip > span {
+    font-size: 15px;
   }
 }
 

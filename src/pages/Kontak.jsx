@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiMail, FiMapPin } from "react-icons/fi";
 import {
   SiInstagram,
@@ -48,6 +48,16 @@ export default function Kontak() {
   });
   const [designSearch, setDesignSearch] = useState("");
   const [formError, setFormError] = useState("");
+
+  useEffect(() => {
+    if (window.location.hash !== "#form-pemesanan") return;
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .getElementById("form-pemesanan")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   const catalogDesigns = products.filter((product) => {
     const query = designSearch.trim().toLowerCase();
@@ -233,7 +243,7 @@ export default function Kontak() {
           </div>
         )}
 
-        <div className="contact-order">
+        <div className="contact-order" id="form-pemesanan">
           <div className="contact-order-intro">
             <span className="contact-order-icon">
               <FaShoppingBag aria-hidden="true" />

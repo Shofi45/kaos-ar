@@ -615,10 +615,28 @@ body {
   .market-social {
     padding: 48px 16px 56px;
   }
+  .market-social-icons {
+    display: grid;
+    width: 100%;
+    max-width: 324px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 auto;
+  }
   .market-social-icon {
-    width: calc(33.33% - 12px);
-    min-width: 92px;
+    width: auto;
+    min-width: 0;
     box-sizing: border-box;
+    padding: 14px 4px 12px;
+    border-radius: 16px;
+  }
+  .market-social-glyph {
+    width: 52px;
+    height: 52px;
+  }
+  .market-social-label {
+    font-size: 0.78rem;
+    line-height: 1.25;
   }
 }
 

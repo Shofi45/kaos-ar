@@ -205,6 +205,9 @@ export default function ProdukDetail({ id }) {
                       Coba AR
                     </a>
                   )}
+                  <a className="pbtn" href="/kontak#form-pemesanan">
+                    Pesan Sekarang
+                  </a>
                   <a
                     className="pbtn alt"
                     href={wa}
