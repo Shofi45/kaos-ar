@@ -31,9 +31,46 @@ const getDecemberPromoEnd = () => {
 
 const formatRupiah = (amount) => `Rp ${Number(amount || 0).toLocaleString("id-ID")}`;
 
+function OptionSummaryCard({ number, title, description, href, options }) {
+  const preview = options?.find((option) => option.image_url);
+  const count = options?.length || 0;
+
+  return (
+    <a className="order-options-summary-card" href={href}>
+      <div className="order-options-summary-media">
+        {preview ? (
+          <img
+            src={preview.image_url}
+            alt={`Preview ${title}: ${preview.name}`}
+            loading="lazy"
+          />
+        ) : (
+          <div className="order-options-summary-placeholder" aria-hidden="true">
+            <span>{title}</span>
+          </div>
+        )}
+        <span className="order-options-summary-number">{number}</span>
+        <span className="order-options-summary-count">{count} pilihan</span>
+      </div>
+      <div className="order-options-summary-copy">
+        <div>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </div>
+        <span className="order-options-summary-arrow" aria-hidden="true">
+          →
+        </span>
+      </div>
+    </a>
+  );
+}
+
 export default function Home() {
   const c = useContent("home");
   const fabrics = useContent("kain_showcase");
+  const collars = useContent("collar_options");
+  const patterns = useContent("pattern_options");
+  const sizes = useContent("size_options");
   const pricing = useContent("pricing");
   const catalogContent = useContent("catalogs");
   const { items, loading } = useProducts();
@@ -422,6 +459,36 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      <section className="sec order-options-section">
+        <div className="order-options-heading">
+          <h2>Pilih Detail Sesukamu</h2>
+        </div>
+
+        <div className="order-options-summary">
+          <OptionSummaryCard
+            number="01"
+            title="Model Kerah"
+            description="Temukan model kerah yang paling pas untuk tampilan tim."
+            href="/spesifikasi-jersey#kerah"
+            options={collars.list}
+          />
+          <OptionSummaryCard
+            number="02"
+            title="Macam-macam Pola"
+            description="Pilih potongan jersey yang nyaman untuk aktivitasmu."
+            href="/spesifikasi-jersey#pola"
+            options={patterns.list}
+          />
+          <OptionSummaryCard
+            number="03"
+            title="Price List Ukuran"
+            description="Cek ukuran dan biaya tambahan untuk setiap pilihan."
+            href="/spesifikasi-jersey#ukuran"
+            options={sizes.list}
+          />
+        </div>
+      </section>
 
       {pricing.list?.length > 0 && (
         <section className="sec price-section">

@@ -29,6 +29,9 @@ export default function Kontak() {
   const c = useContent("kontak");
   const pricing = useContent("pricing");
   const fabrics = useContent("kain_showcase");
+  const collars = useContent("collar_options");
+  const patterns = useContent("pattern_options");
+  const sizes = useContent("size_options");
   const { items: products, loading: productsLoading, error: productsError } =
     useProducts();
   const [form, setForm] = useState({
@@ -39,9 +42,9 @@ export default function Kontak() {
     quantity: "1",
     fabric: "",
     collar: "",
-    collarOther: "",
     pattern: "",
     ageGroup: "",
+    size: "",
     designSource: "own",
     selectedDesignId: "",
     details: "",
@@ -50,10 +53,20 @@ export default function Kontak() {
   const [formError, setFormError] = useState("");
 
   useEffect(() => {
-    if (window.location.hash !== "#form-pemesanan") return;
+    const targetId =
+      window.location.hash === "#pilihan-kerah"
+        ? "pilihan-kerah"
+        : window.location.hash === "#pilihan-pola"
+          ? "pilihan-pola"
+          : window.location.hash === "#pilihan-ukuran"
+            ? "pilihan-ukuran"
+            : window.location.hash === "#form-pemesanan"
+              ? "form-pemesanan"
+              : "";
+    if (!targetId) return;
     const frame = window.requestAnimationFrame(() => {
       document
-        .getElementById("form-pemesanan")
+        .getElementById(targetId)
         ?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     return () => window.cancelAnimationFrame(frame);
@@ -75,6 +88,9 @@ export default function Kontak() {
     form.product === "jersey-atasan"
       ? pricing.list?.find((offer) => /atasan/i.test(offer.name))
       : pricing.list?.find((offer) => /setelan|full\s*set/i.test(offer.name));
+  const selectedCollar = collars.list?.find((option) => option.id === form.collar);
+  const selectedPattern = patterns.list?.find((option) => option.id === form.pattern);
+  const selectedSize = sizes.list?.find((option) => option.id === form.size);
 
   const rows = [
     c.wa && {
@@ -155,9 +171,15 @@ export default function Kontak() {
       `Produk: ${productName}`,
       `Jumlah: ${form.quantity}`,
       `Jenis kain: ${form.fabric}`,
-      `Kerah: ${form.collar === "Lainnya" ? form.collarOther.trim() : form.collar}`,
-      `Jenis pola: ${form.pattern}`,
+      `Kerah: ${selectedCollar?.name || "-"}`,
+      `Jenis pola: ${selectedPattern?.name || "-"}`,
       `Kategori: ${form.ageGroup}`,
+      `Ukuran: ${selectedSize?.name || "-"}`,
+      `Biaya opsi: ${formatRupiah(
+        Number(selectedCollar?.extra_cost || 0) +
+          Number(selectedPattern?.extra_cost || 0) +
+          Number(selectedSize?.extra_cost || 0),
+      )}`,
       designDescription,
       selectedOffer
         ? `Harga acuan: ${formatRupiah(
@@ -345,57 +367,76 @@ export default function Kontak() {
                   ))}
                 </select>
               </label>
-              <label>
+              <label id="pilihan-kerah">
                 Model kerah
-                <select
-                  required
-                  value={form.collar}
-                  onChange={(event) =>
-                    setForm({ ...form, collar: event.target.value })
-                  }
-                >
-                  <option value="">Pilih model kerah</option>
-                  <option value="O-Neck">O-Neck</option>
-                  <option value="V-Neck">V-Neck</option>
-                  <option value="Polo">Polo</option>
-                  <option value="Lainnya">Lainnya</option>
-                </select>
-              </label>
-              {form.collar === "Lainnya" && (
-                <label>
-                  Model kerah lainnya
-                  <input
-                    type="text"
-                    maxLength={60}
-                    required
-                    value={form.collarOther}
-                    onChange={(event) =>
-                      setForm({ ...form, collarOther: event.target.value })
-                    }
-                    placeholder="Tuliskan model kerah"
-                  />
-                </label>
-              )}
-              <fieldset className="contact-order-choice">
-                <legend>Jenis pola</legend>
-                <div>
-                  {[
-                    ["lurus", "Pola lurus"],
-                    ["melengkung", "Melengkung"],
-                    ["raglan", "Raglan"],
-                  ].map(([value, label]) => (
-                    <label className="contact-choice" key={value}>
+                <div className="order-option-picker">
+                  {(collars.list || []).map((option) => (
+                    <label
+                      className={`order-option-choice${form.collar === option.id ? " selected" : ""}`}
+                      key={option.id}
+                    >
                       <input
                         type="radio"
-                        name="order-pattern"
-                        value={value}
-                        checked={form.pattern === value}
-                        onChange={(event) =>
-                          setForm({ ...form, pattern: event.target.value })
+                        name="order-collar"
+                        value={option.id}
+                        checked={form.collar === option.id}
+                        onChange={() =>
+                          setForm({ ...form, collar: option.id })
                         }
                         required
                       />
-                      <span>{label}</span>
+                      {option.image_url ? (
+                        <img src={option.image_url} alt="" />
+                      ) : (
+                        <span className="order-option-mini-placeholder">
+                          {option.name.slice(0, 2).toUpperCase()}
+                        </span>
+                      )}
+                      <span className="order-option-choice-copy">
+                        <strong>{option.name}</strong>
+                        <small>{option.description}</small>
+                        <em>
+                          {Number(option.extra_cost) > 0
+                            ? `Tambahan ${formatRupiah(option.extra_cost)}`
+                            : "Tanpa biaya tambahan"}
+                        </em>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </label>
+              <fieldset className="contact-order-choice" id="pilihan-pola">
+                <legend>Jenis pola</legend>
+                <div className="order-pattern-picker">
+                  {(patterns.list || []).map((option) => (
+                    <label
+                      className={`order-pattern-choice${form.pattern === option.id ? " selected" : ""}`}
+                      key={option.id}
+                    >
+                      <input
+                        type="radio"
+                        name="order-pattern"
+                        value={option.id}
+                        checked={form.pattern === option.id}
+                        onChange={() => setForm({ ...form, pattern: option.id })}
+                        required
+                      />
+                      {option.image_url ? (
+                        <img src={option.image_url} alt={option.name} />
+                      ) : (
+                        <span className="order-option-mini-placeholder">
+                          {option.name.slice(0, 2).toUpperCase()}
+                        </span>
+                      )}
+                      <span>
+                        <strong>{option.name}</strong>
+                        <small>{option.description}</small>
+                        <em>
+                          {Number(option.extra_cost) > 0
+                            ? `Tambahan ${formatRupiah(option.extra_cost)}`
+                            : "Tanpa biaya tambahan"}
+                        </em>
+                      </span>
                     </label>
                   ))}
                 </div>
@@ -420,6 +461,33 @@ export default function Kontak() {
                         required
                       />
                       <span>{label}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset className="contact-order-choice" id="pilihan-ukuran">
+                <legend>Ukuran</legend>
+                <div className="order-size-picker">
+                  {(sizes.list || []).map((option) => (
+                    <label
+                      className={`order-size-choice${form.size === option.id ? " selected" : ""}`}
+                      key={option.id}
+                    >
+                      <input
+                        type="radio"
+                        name="order-size"
+                        value={option.id}
+                        checked={form.size === option.id}
+                        onChange={() => setForm({ ...form, size: option.id })}
+                        required
+                      />
+                      <strong>{option.name}</strong>
+                      {option.description && <small>{option.description}</small>}
+                      <em>
+                        {Number(option.extra_cost) > 0
+                          ? `+${formatRupiah(option.extra_cost)}`
+                          : "Standar"}
+                      </em>
                     </label>
                   ))}
                 </div>
@@ -554,6 +622,16 @@ export default function Kontak() {
               )}
             </fieldset>
 
+            <div className="order-extra-summary" aria-live="polite">
+              <span>Estimasi biaya tambahan opsi</span>
+              <strong>
+                {formatRupiah(
+                  Number(selectedCollar?.extra_cost || 0) +
+                    Number(selectedPattern?.extra_cost || 0) +
+                    Number(selectedSize?.extra_cost || 0),
+                )}
+              </strong>
+            </div>
             {formError && (
               <p className="contact-order-error" role="alert">
                 {formError}

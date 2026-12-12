@@ -262,6 +262,74 @@ export const DEFAULTS = {
       },
     ],
   },
+  collar_options: {
+    title: "Pilihan Model Kerah",
+    list: [
+      {
+        id: "o-neck",
+        name: "O-Neck",
+        description: "Model kerah bulat yang simpel dan nyaman.",
+        extra_cost: 0,
+        image_url: "",
+        image_path: "",
+      },
+      {
+        id: "v-neck",
+        name: "V-Neck",
+        description: "Model kerah bentuk V yang terlihat rapi.",
+        extra_cost: 10000,
+        image_url: "",
+        image_path: "",
+      },
+      {
+        id: "polo",
+        name: "Polo",
+        description: "Kerah berkancing dengan tampilan sporty.",
+        extra_cost: 20000,
+        image_url: "",
+        image_path: "",
+      },
+    ],
+  },
+  pattern_options: {
+    title: "Pilihan Jenis Pola",
+    list: [
+      {
+        id: "lurus",
+        name: "Pola Lurus",
+        description: "Potongan lurus yang cocok untuk tampilan simpel.",
+        extra_cost: 0,
+        image_url: "",
+        image_path: "",
+      },
+      {
+        id: "melengkung",
+        name: "Pola Melengkung",
+        description: "Potongan melengkung untuk kenyamanan lebih.",
+        extra_cost: 15000,
+        image_url: "",
+        image_path: "",
+      },
+      {
+        id: "raglan",
+        name: "Pola Raglan",
+        description: "Lengan menyatu dengan badan untuk gaya sporty.",
+        extra_cost: 25000,
+        image_url: "",
+        image_path: "",
+      },
+    ],
+  },
+  size_options: {
+    title: "Daftar Ukuran",
+    list: [
+      { id: "s", name: "S", description: "Ukuran kecil", extra_cost: 0, image_url: "", image_path: "" },
+      { id: "m", name: "M", description: "Ukuran sedang", extra_cost: 0, image_url: "", image_path: "" },
+      { id: "l", name: "L", description: "Ukuran besar", extra_cost: 0, image_url: "", image_path: "" },
+      { id: "xl", name: "XL", description: "Ukuran ekstra besar", extra_cost: 15000, image_url: "", image_path: "" },
+      { id: "xxl", name: "XXL", description: "Ukuran jumbo", extra_cost: 25000, image_url: "", image_path: "" },
+    ],
+  },
   pricing: {
     title: "Harga Jersey Zayfen",
     subtitle:

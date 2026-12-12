@@ -11,6 +11,7 @@ import CatalogsTab from "./CatalogsTab";
 import OptionsTab from "./OptionsTab";
 import FabricShowcaseTab from "./FabricShowcaseTab";
 import PricingTab from "./PricingTab";
+import OrderOptionsTab from "./OrderOptionsTab";
 import { KATALOG_URL } from "../config";
 
 const ICONS = {
@@ -33,6 +34,7 @@ const ICONS = {
   tag: "M3 12V4h8l10 10-8 8zM7.5 8h.01",
   shirt: "M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z",
   printer: "M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z",
+  options: "M4 6h16M4 12h16M4 18h16M7 6h.01M7 12h.01M7 18h.01",
 };
 
 const Icon = ({ name }) => (
@@ -59,6 +61,7 @@ const NAV = [
   { id: "kain", label: "Jenis kain", icon: "shirt" },
   { id: "harga", label: "Harga jersey", icon: "tag" },
   { id: "print", label: "Jenis print", icon: "printer" },
+  { id: "opsi-pesanan", label: "Opsi pesanan", icon: "options" },
   { id: "galeri", label: "Galeri", icon: "image" },
   {
     id: "c-home",
@@ -106,6 +109,7 @@ const SUBTITLE = {
   kain: "Atur pilihan kain untuk produk dan etalase bahan di beranda",
   harga: "Kelola paket dan harga jersey yang tampil di beranda",
   print: "Atur pilihan jenis print untuk produk",
+  "opsi-pesanan": "Kelola kerah, pola, ukuran, gambar, dan biaya tambahan",
   galeri: "Kelola gambar yang tampil di halaman Galeri",
   kode: "Buat dan kelola kode game untuk kartu pembelian",
   "c-home": META.home.subtitle,
@@ -377,6 +381,7 @@ export default function Dashboard({ user }) {
               onError={setMsg}
             />
           )}
+          {tab === "opsi-pesanan" && <OrderOptionsTab onError={setMsg} />}
           {tab === "kode" && <CodesTab designs={designs} onError={setMsg} />}
           {tab === "desain" && (
             <DesignsTab

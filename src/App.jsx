@@ -10,6 +10,7 @@ import Dokumentasi from "./pages/Dokumentasi";
 import Kontak from "./pages/Kontak";
 import Galeri from "./pages/Galeri";
 import FabricCatalog from "./pages/FabricCatalog";
+import JerseySpecification from "./pages/JerseySpecification";
 import VideoPage from "./pages/VideoPage";
 import ProdukDetail from "./pages/ProdukDetail";
 import GaleriDetail from "./pages/GaleriDetail";
@@ -35,6 +36,7 @@ const PAGES = {
   "/galeri": Galeri,
   "/kontak": Kontak,
   "/jenis-kain-jersey": FabricCatalog,
+  "/spesifikasi-jersey": JerseySpecification,
 };
 
 async function loadDesign(slug) {

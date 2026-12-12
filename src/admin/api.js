@@ -286,3 +286,24 @@ export const removeFabricImage = async (path) => {
   const { error } = await supabase.storage.from(BUCKET).remove([path]);
   if (error) throw error;
 };
+
+export const uploadOrderOptionImage = async (file, id) => {
+  const compressed = await compressImage(file);
+  const path = `order-options/${id}/${crypto.randomUUID()}`;
+  const { error } = await supabase.storage.from(BUCKET).upload(path, compressed, {
+    upsert: false,
+    contentType: compressed.type,
+    cacheControl: "3600",
+  });
+  if (error) throw error;
+  const image_url = withV(
+    supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl,
+  );
+  return { image_url, image_path: path };
+};
+
+export const removeOrderOptionImage = async (path) => {
+  if (!path) return;
+  const { error } = await supabase.storage.from(BUCKET).remove([path]);
+  if (error) throw error;
+};

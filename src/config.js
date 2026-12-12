@@ -11,6 +11,7 @@ export const MENU = [
   { label: "Katalog", path: "/katalog" },
   { label: "Tentang", path: "/tentang" },
   { label: "Galeri", path: "/galeri" },
+  { label: "Spesifikasi", path: "/spesifikasi-jersey" },
   { label: "Dokumentasi", path: "/dokumentasi" },
   { label: "Kontak", path: "/kontak" },
 ];
